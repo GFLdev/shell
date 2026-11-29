@@ -78,6 +78,12 @@ port() { doas make -C "/usr/ports/$1" "${@:2}" }
 # Hyprland
 alias hr='hyprctl reload'
 alias hc='nvim ~/.config/hypr/hyprland.lua'
+# (Re)start the status bar detached; waits for the old one, or the new one would just hand over to it and exit
+hb() {
+  local p='python[0-9.]* .*astal/bar\.py'   # as in hyprland.lua
+  pkill -f "$p"; while pgrep -qf "$p"; do sleep 0.1; done
+  ~/.config/hypr/astal/bar.py &>/dev/null &!
+}
 
 # Apps
 alias cl='claude'
@@ -138,6 +144,7 @@ _alias_help() {
     "hypr|Start Hyprland in a ConsoleKit and D-Bus session|hypr"
     "hr|Reload Hyprland config|hr"
     "hc|Edit hyprland.lua|hc"
+    "hb|(Re)start the status bar|hb"
     "#Apps"
     "cl|Start Claude Code|cl"
     "clc|Continue last Claude session|clc"
