@@ -92,7 +92,9 @@ alias clr='claude --resume'
 alias ff='firefox &>/dev/null &!'   # zsh's &! backgrounds and disowns in one go
 # Hide PortAudio's harmless JACK probe errors; pw-jack would silence them but hangs PortAudio, so no audio
 alias spotify_player='spotify_player 2> >(grep -vE "Cannot connect to server|jack server|JackShm" >&2)'
-alias sp='spotify_player'
+# spotifyd forks to the background (Connect device for web/phone); start it once, then open ncspot
+# `function` form: after `zr`, the old `sp` alias would otherwise expand in `sp() {`
+function sp { pgrep -qx spotifyd || spotifyd; ncspot "$@" }
 
 # nnn: cd into the directory you were in when you quit
 n() {
@@ -153,7 +155,7 @@ _alias_help() {
     "clc|Continue last Claude session|clc"
     "clr|Pick a Claude session to resume|clr"
     "ff|Launch Firefox detached|ff"
-    "sp|Spotify TUI, JACK noise hidden|sp authenticate"
+    "sp|Start spotifyd if needed, then ncspot|sp"
   )
   local filter=${1:l} section="" show=1 e name desc ex
   for e in $entries; do
