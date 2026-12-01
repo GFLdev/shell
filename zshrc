@@ -90,6 +90,7 @@ alias cl='claude'
 alias clc='claude --continue'
 alias clr='claude --resume'
 alias ff='firefox &>/dev/null &!'   # zsh's &! backgrounds and disowns in one go
+alias spotify_player='pw-jack spotify_player'   # PipeWire's libjack, so PortAudio stops printing "jack server is not running"
 
 # nnn: cd into the directory you were in when you quit
 n() {
