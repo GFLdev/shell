@@ -91,6 +91,7 @@ alias clc='claude --continue'
 alias clr='claude --resume'
 alias ff='firefox &>/dev/null &!'   # zsh's &! backgrounds and disowns in one go
 alias spotify_player='pw-jack spotify_player'   # PipeWire's libjack, so PortAudio stops printing "jack server is not running"
+alias sp='spotify_player'
 
 # nnn: cd into the directory you were in when you quit
 n() {
@@ -151,6 +152,7 @@ _alias_help() {
     "clc|Continue last Claude session|clc"
     "clr|Pick a Claude session to resume|clr"
     "ff|Launch Firefox detached|ff"
+    "sp|Spotify TUI through PipeWire's JACK|sp authenticate"
   )
   local filter=${1:l} section="" show=1 e name desc ex
   for e in $entries; do
