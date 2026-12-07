@@ -54,3 +54,7 @@ theme[download_end]="#ffffff"
 theme[upload_start]="#404040"
 theme[upload_mid]="#808080"
 theme[upload_end]="#c0c0c0"
+
+theme[process_start]="#808080"
+theme[process_mid]="#c0c0c0"
+theme[process_end]="#ca1a1b"
