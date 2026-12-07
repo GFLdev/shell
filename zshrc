@@ -66,6 +66,9 @@ ginit() {
   git remote add origin "git@github.com:GFLdev/${1:-${PWD:t}}.git"
 }
 
+# Clone a work repo: gcl indicators
+gcl() { git clone "git@github.com:geterr-sistemas/$1.git" "${@:2}" }
+
 # pkg / FreeBSD
 alias pkgs='pkg search'
 alias pkgi='doas pkg install'
@@ -142,6 +145,7 @@ _alias_help() {
     "gb|List/manage branches|gb -M main"
     "gco|Checkout branch or file|gco hyprland.lua"
     "ginit|init repo, main branch, GFLdev SSH remote|ginit kitty"
+    "gcl|Clone a geterr-sistemas repo over SSH|gcl indicators"
     "#FreeBSD"
     "doas|Aliases expand after doas|doas nv /etc/rc.conf"
     "pkgs|Search packages|pkgs hyprpolkit"
