@@ -81,6 +81,9 @@ alias ports='cd /usr/ports'
 # port multimedia/pipewire reinstall clean
 port() { doas make -C "/usr/ports/$1" "${@:2}" }
 
+# Infra (KUBECONFIG and VAULT_ADDR are exported below)
+alias k='kubectl'
+
 # Hyprland
 alias hr='hyprctl reload'
 alias hc='nvim ~/.config/hypr/hyprland.lua'
@@ -157,6 +160,8 @@ _alias_help() {
     "svc|Manage services|svc dockerbox start"
     "ports|cd to the ports tree|ports"
     "port|make in a port directory|port multimedia/pipewire reinstall clean"
+    "#Infra"
+    "k|kubectl (KUBECONFIG = prd-sa-east1-core)|k -n argocd get applications"
     "#Hyprland"
     "hypr|Start Hyprland (ConsoleKit, D-Bus, short runtime dir)|hypr"
     "hr|Reload Hyprland config|hr"
@@ -196,6 +201,8 @@ bindkey "^[[3~" delete-char
 export PATH="$HOME/.local/bin:$HOME/go/bin:$PATH"
 export EDITOR="nvim"
 export GOPRIVATE=github.com/
+export KUBECONFIG=~/.kube/prd-sa-east1-core.config   # also picked up by k9s
+export VAULT_ADDR=https://vault.geterr.tec.br
 export TERM=st-256color
 
 # NNN configuration
