@@ -90,6 +90,7 @@ alias cl='claude'
 alias clc='claude --continue'
 alias clr='claude --resume'
 alias ff='firefox &>/dev/null &!'   # zsh's &! backgrounds and disowns in one go
+za() { zathura "$@" &>/dev/null &! }
 # Hide PortAudio's harmless JACK probe errors; pw-jack would silence them but hangs PortAudio, so no audio
 _nojack() { "$@" 2> >(grep -vE "Cannot connect to server|jack server|JackShm" >&2) }
 alias spotify_player='_nojack spotify_player'
@@ -156,6 +157,7 @@ _alias_help() {
     "clc|Continue last Claude session|clc"
     "clr|Pick a Claude session to resume|clr"
     "ff|Launch Firefox detached|ff"
+    "za|Open files in zathura, detached|za paper.pdf"
     "sp|spotifyd if needed, then ncspot; JACK noise hidden|sp"
   )
   local filter=${1:l} section="" show=1 e name desc ex
