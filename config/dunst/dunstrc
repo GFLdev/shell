@@ -18,7 +18,7 @@ frame_width = 2
 separator_height = 1
 
 ### font
-font = Iosevka Nerd Font Mono 11
+font = Iosevka Nerd Font Mono Light 11
 
 ### markup
 markup = full
