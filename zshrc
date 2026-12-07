@@ -45,6 +45,9 @@ alias ga='git add'
 alias gaa='git add -A'
 alias gc='git commit -m'
 alias gp='git push'
+alias gpl='git pull'
+alias gf='git fetch --prune'
+alias gm='git merge'
 alias gd='git diff'
 alias gds='git diff --staged'
 alias gl='git log --oneline --graph -15'
@@ -130,6 +133,9 @@ _alias_help() {
     "gcm|Commit as '<type>: <msg>'|gcm added pipewire autostart"
     "gacp|Add all, commit and push|gacp \"changed: colors to monochrome\""
     "gp|Push|gp"
+    "gpl|Pull|gpl"
+    "gf|Fetch, pruning deleted remote branches|gf"
+    "gm|Merge a branch into the current one|gm develop"
     "gd|Diff unstaged changes|gd"
     "gds|Diff staged changes|gds"
     "gl|Last 15 commits as a graph|gl"
