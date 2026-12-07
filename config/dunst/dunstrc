@@ -26,7 +26,7 @@ format = <b>%s</b>\n%b
 
 ### icons
 enable_recursive_icon_lookup = true
-icon_theme = YAMIS
+icon_theme = MonoIcons
 
 ### behavior
 follow = mouse
