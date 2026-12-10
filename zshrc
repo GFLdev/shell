@@ -12,9 +12,7 @@ autoload -Uz compinit promptinit
 compinit
 # promptinit; prompt gentoo
 
-# Plugins
-source /usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-source /usr/local/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+# Plugins: syntax highlighting and autosuggestions are loaded by NixOS (/etc/zshrc)
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#5c6773"
 
 # fzf: Ctrl-R history search, Ctrl-T file picker, Alt-C cd
@@ -25,8 +23,8 @@ alias ls='ls --color=auto'
 alias ll='ls -la'
 alias v='vim'
 alias nv='nvim'
-alias hypr='~/.config/hypr/scripts/start-hyprland.sh'   # ConsoleKit + D-Bus session, short XDG_RUNTIME_DIR
-alias doas='doas '            # trailing space lets aliases expand after doas (e.g. `doas nv`)
+alias hypr='uwsm start hyprland-uwsm.desktop'   # Hyprland as a systemd session
+alias sudo='sudo '            # trailing space lets aliases expand after sudo (e.g. `sudo nv`)
 
 # Navigation: `cd hypr` / `cd kitty` / `cd dwm` work from anywhere
 cdpath=(~/.config ~/Repos ~)
@@ -63,39 +61,26 @@ ginit() {
   git remote add origin "git@github.com:GFLdev/${1:-${PWD:t}}.git"
 }
 
-# pkg / FreeBSD
-alias pkgs='pkg search'
-alias pkgi='doas pkg install'
-alias pkgr='doas pkg remove'
-alias pkgu='doas pkg update && doas pkg upgrade'
-alias pkga='doas pkg autoremove'
-alias pkgw='pkg which'
-alias svc='doas service'
-alias ports='cd /usr/ports'
-# port multimedia/pipewire reinstall clean
-port() { doas make -C "/usr/ports/$1" "${@:2}" }
+# NixOS (nh finds the flake, ~/Repos/nixos, through NH_FLAKE)
+alias nrs='nh os switch'
+alias nup='nh os switch --update'
+alias ns='nh search'
+alias ngc='nh clean all'
+alias svc='sudo systemctl'
 
 # Hyprland
 alias hr='hyprctl reload'
 alias hc='nvim ~/.config/hypr/hyprland.lua'
-# (Re)start the status bar detached; waits for the old one, or the new one would just hand over to it and exit
-hb() {
-  local p='python[0-9.]* .*astal/bar\.py'   # as in hyprland.lua
-  pkill -f "$p"; while pgrep -qf "$p"; do sleep 0.1; done
-  ~/.config/hypr/astal/bar.py &>/dev/null &!
-}
+alias hb='systemctl --user restart astal-bar'   # status bar unit from home.nix
 
 # Apps
 alias cl='claude'
 alias clc='claude --continue'
 alias clr='claude --resume'
 alias ff='firefox &>/dev/null &!'   # zsh's &! backgrounds and disowns in one go
-# Hide PortAudio's harmless JACK probe errors; pw-jack would silence them but hangs PortAudio, so no audio
-_nojack() { "$@" 2> >(grep -vE "Cannot connect to server|jack server|JackShm" >&2) }
-alias spotify_player='_nojack spotify_player'
 # spotifyd forks to the background (Connect device for web/phone); start it once, then open ncspot
 # `function` form: after `zr`, the old `sp` alias would otherwise expand in `sp() {`
-function sp { pgrep -qx spotifyd || spotifyd; _nojack ncspot "$@" }
+function sp { pgrep -x spotifyd >/dev/null || spotifyd; ncspot "$@" }
 
 # nnn: cd into the directory you were in when you quit
 n() {
@@ -135,19 +120,15 @@ _alias_help() {
     "gb|List/manage branches|gb -M main"
     "gco|Checkout branch or file|gco hyprland.lua"
     "ginit|init repo, main branch, GFLdev SSH remote|ginit kitty"
-    "#FreeBSD"
-    "doas|Aliases expand after doas|doas nv /etc/rc.conf"
-    "pkgs|Search packages|pkgs hyprpolkit"
-    "pkgi|Install packages|pkgi grim slurp"
-    "pkgr|Remove packages|pkgr ruby"
-    "pkgu|Update repo catalog and upgrade all|pkgu"
-    "pkga|Remove orphaned dependencies|pkga"
-    "pkgw|Which package owns a file|pkgw /usr/local/bin/nvim"
-    "svc|Manage services|svc dockerbox start"
-    "ports|cd to the ports tree|ports"
-    "port|make in a port directory|port multimedia/pipewire reinstall clean"
+    "#NixOS"
+    "sudo|Aliases expand after sudo|sudo nv /etc/hosts"
+    "nrs|Rebuild ~/Repos/nixos and switch, with a diff|nrs"
+    "nup|Update flake inputs, then switch|nup"
+    "ns|Search nixpkgs|ns hyprpolkit"
+    "ngc|Collect garbage and old generations|ngc"
+    "svc|Manage system services|svc restart docker"
     "#Hyprland"
-    "hypr|Start Hyprland (ConsoleKit, D-Bus, short runtime dir)|hypr"
+    "hypr|Start Hyprland in a UWSM session|hypr"
     "hr|Reload Hyprland config|hr"
     "hc|Edit hyprland.lua|hc"
     "hb|(Re)start the status bar|hb"
@@ -156,7 +137,7 @@ _alias_help() {
     "clc|Continue last Claude session|clc"
     "clr|Pick a Claude session to resume|clr"
     "ff|Launch Firefox detached|ff"
-    "sp|spotifyd if needed, then ncspot; JACK noise hidden|sp"
+    "sp|spotifyd if needed, then ncspot|sp"
   )
   local filter=${1:l} section="" show=1 e name desc ex
   for e in $entries; do
@@ -184,7 +165,6 @@ bindkey "^[[3~" delete-char
 export PATH="$HOME/.local/bin:$HOME/go/bin:$PATH"
 export EDITOR="nvim"
 export GOPRIVATE=github.com/
-export TERM=st-256color
 
 # NNN configuration
 # export NNN_COLORS="0000"
@@ -198,10 +178,9 @@ export NNN_OPTS="ade"
 # SSH
 eval $(keychain --eval --quiet id_ed25519)
 
-# Pyenv
-export PYENV_ROOT="$HOME/.pyenv"
-[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv virtualenv-init -)"
+# direnv: loads a project's devShell (`use flake` in .envrc) on cd
+eval "$(direnv hook zsh)"
 
-# Hack: stop claude clode from freezing at 49 seconds
-export BUN_JSC_useConcurrentGC=0
+# Hack: stop claude clode from freezing at 49 seconds. Off on NixOS (it was likely
+# a FreeBSD/Bun issue); uncomment if it freezes again.
+# export BUN_JSC_useConcurrentGC=0
