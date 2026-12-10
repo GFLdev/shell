@@ -43,6 +43,9 @@ alias ga='git add'
 alias gaa='git add -A'
 alias gc='git commit -m'
 alias gp='git push'
+alias gpl='git pull'
+alias gf='git fetch --prune'
+alias gm='git merge'
 alias gd='git diff'
 alias gds='git diff --staged'
 alias gl='git log --oneline --graph -15'
@@ -61,12 +64,18 @@ ginit() {
   git remote add origin "git@github.com:GFLdev/${1:-${PWD:t}}.git"
 }
 
+# Clone a work repo: gcl indicators
+gcl() { git clone "git@github.com:geterr-sistemas/$1.git" "${@:2}" }
+
 # NixOS (nh finds the flake, ~/Repos/nixos, through NH_FLAKE)
 alias nrs='nh os switch'
 alias nup='nh os switch --update'
 alias ns='nh search'
 alias ngc='nh clean all'
 alias svc='sudo systemctl'
+
+# Infra (KUBECONFIG and VAULT_ADDR are exported below)
+alias k='kubectl'
 
 # Hyprland
 alias hr='hyprctl reload'
@@ -78,6 +87,7 @@ alias cl='claude'
 alias clc='claude --continue'
 alias clr='claude --resume'
 alias ff='firefox &>/dev/null &!'   # zsh's &! backgrounds and disowns in one go
+za() { zathura "$@" &>/dev/null &! }
 # spotifyd forks to the background (Connect device for web/phone); start it once, then open ncspot
 # `function` form: after `zr`, the old `sp` alias would otherwise expand in `sp() {`
 function sp { pgrep -x spotifyd >/dev/null || spotifyd; ncspot "$@" }
@@ -114,12 +124,16 @@ _alias_help() {
     "gcm|Commit as '<type>: <msg>'|gcm added pipewire autostart"
     "gacp|Add all, commit and push|gacp \"changed: colors to monochrome\""
     "gp|Push|gp"
+    "gpl|Pull|gpl"
+    "gf|Fetch, pruning deleted remote branches|gf"
+    "gm|Merge a branch into the current one|gm develop"
     "gd|Diff unstaged changes|gd"
     "gds|Diff staged changes|gds"
     "gl|Last 15 commits as a graph|gl"
     "gb|List/manage branches|gb -M main"
     "gco|Checkout branch or file|gco hyprland.lua"
     "ginit|init repo, main branch, GFLdev SSH remote|ginit kitty"
+    "gcl|Clone a geterr-sistemas repo over SSH|gcl indicators"
     "#NixOS"
     "sudo|Aliases expand after sudo|sudo nv /etc/hosts"
     "nrs|Rebuild ~/Repos/nixos and switch, with a diff|nrs"
@@ -127,6 +141,8 @@ _alias_help() {
     "ns|Search nixpkgs|ns hyprpolkit"
     "ngc|Collect garbage and old generations|ngc"
     "svc|Manage system services|svc restart docker"
+    "#Infra"
+    "k|kubectl (KUBECONFIG = prd-sa-east1-core)|k -n argocd get applications"
     "#Hyprland"
     "hypr|Start Hyprland in a UWSM session|hypr"
     "hr|Reload Hyprland config|hr"
@@ -137,6 +153,7 @@ _alias_help() {
     "clc|Continue last Claude session|clc"
     "clr|Pick a Claude session to resume|clr"
     "ff|Launch Firefox detached|ff"
+    "za|Open files in zathura, detached|za paper.pdf"
     "sp|spotifyd if needed, then ncspot|sp"
   )
   local filter=${1:l} section="" show=1 e name desc ex
@@ -165,6 +182,8 @@ bindkey "^[[3~" delete-char
 export PATH="$HOME/.local/bin:$HOME/go/bin:$PATH"
 export EDITOR="nvim"
 export GOPRIVATE=github.com/
+export KUBECONFIG=~/.kube/prd-sa-east1-core.config   # also picked up by k9s
+export VAULT_ADDR=https://vault.geterr.tec.br
 
 # NNN configuration
 # export NNN_COLORS="0000"

@@ -18,7 +18,7 @@ frame_width = 2
 separator_height = 1
 
 ### font
-font = Iosevka Nerd Font Mono 11
+font = Iosevka Nerd Font Mono Light 11
 
 ### markup
 markup = full
@@ -26,7 +26,7 @@ format = <b>%s</b>\n%b
 
 ### icons
 enable_recursive_icon_lookup = true
-icon_theme = YAMIS
+icon_theme = MonoIcons
 
 ### behavior
 follow = mouse
@@ -56,24 +56,25 @@ title = Dunst
 class = Dunst
 
 ### urgency
+# kitty palette; backgrounds at kitty's 0.8 opacity, blurred by Hyprland
 
 [urgency_low]
-background = "#050505"
+background = "#050505cc"
 foreground = "#808080"
 frame_color = "#404040"
 highlight = "#404040"
 timeout = 3
 
 [urgency_normal]
-background = "#050505"
+background = "#050505cc"
 foreground = "#c0c0c0"
-frame_color = "#808080"
-highlight = "#808080"
+frame_color = "#ca1a1b"
+highlight = "#ca1a1b"
 timeout = 6
 
 [urgency_critical]
-background = "#111111"
+background = "#3a0808cc"
 foreground = "#ffffff"
-frame_color = "#ffffff"
-highlight = "#ffffff"
+frame_color = "#e02c2c"
+highlight = "#e02c2c"
 timeout = 0

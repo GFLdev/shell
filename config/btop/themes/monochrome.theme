@@ -4,10 +4,10 @@ theme[main_fg]="#c0c0c0"
 
 theme[title]="#ffffff"
 
-theme[hi_fg]="#ffffff"
+theme[hi_fg]="#ca1a1b"
 
 theme[selected_bg]="#111111"
-theme[selected_fg]="#ffffff"
+theme[selected_fg]="#ca1a1b"
 
 theme[inactive_fg]="#404040"
 
@@ -25,11 +25,11 @@ theme[div_line]="#404040"
 
 theme[temp_start]="#808080"
 theme[temp_mid]="#c0c0c0"
-theme[temp_end]="#ffffff"
+theme[temp_end]="#ca1a1b"
 
 theme[cpu_start]="#808080"
 theme[cpu_mid]="#c0c0c0"
-theme[cpu_end]="#ffffff"
+theme[cpu_end]="#ca1a1b"
 
 theme[free_start]="#404040"
 theme[free_mid]="#808080"
@@ -45,7 +45,7 @@ theme[available_end]="#ffffff"
 
 theme[used_start]="#808080"
 theme[used_mid]="#c0c0c0"
-theme[used_end]="#ffffff"
+theme[used_end]="#ca1a1b"
 
 theme[download_start]="#808080"
 theme[download_mid]="#c0c0c0"
@@ -54,3 +54,7 @@ theme[download_end]="#ffffff"
 theme[upload_start]="#404040"
 theme[upload_mid]="#808080"
 theme[upload_end]="#c0c0c0"
+
+theme[process_start]="#808080"
+theme[process_mid]="#c0c0c0"
+theme[process_end]="#ca1a1b"
